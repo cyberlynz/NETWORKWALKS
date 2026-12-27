@@ -226,5 +226,5 @@ Network scanning should only be performed against systems and networks that are 
 ## 🔗 Related Projects
 
 - [← Back to NETWORKWALKS](../README.md)
-- [W2-PM1 — Footprinting & Reconnaissance](../02-FOOTPRINTING-RECONNAISSANCE/README.md)
-- [W2-PM-FINAL — Penetration Testing Report](../04-PENTESTING-REPORT/README.md)
+- [W2-PM1 — Footprinting & Reconnaissance](../01-FOOTPRINTING-RECONNAISSANCE/README.md)
+- [W2-PM-FINAL — Penetration Testing Report](../03-PENTESTING-REPORT/README.md)
