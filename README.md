@@ -1,41 +1,31 @@
-# 🛡️ NETWORKWALKS Cybersecurity Internship
+# NetworkWalks | Cybersecurity Internship Portfolio
 
-A collection of cybersecurity projects, practical labs, technical exercises, and documentation completed during my NetworkWalks cybersecurity internship.
+I use this repository to document the practical labs, technical exercises, and reports I completed during my NetworkWalks cybersecurity internship.
 
-## 📂 Repository Contents
+## Internship work
 
-### 📁 Week 1
-[Open Week 1](./WEEK%201/README.md)
+| Week | Main focus | My documentation |
+|---|---|---|
+| [Week 1](./WEEK%201/README.md) | Internship learning record | I have kept the Week 1 landing page here; detailed task material is not currently listed in this folder. |
+| [Week 2](./WEEK%202/README.md) | Footprinting, reconnaissance, and network scanning | I documented reconnaissance with Kali Linux, Zenmap network discovery, and the consolidated Week 2 report. |
+| [Week 3](./WEEK%203/README.md) | Password security and password-cracking tools | I documented practical exercises using John the Ripper and NetworkWalks tools. |
+| [Week 4](./WEEK%204/README.md) | Penetration-testing assessment | I documented the Mediroza General Hospital assessment, supporting evidence, and report. |
 
-Week 1 currently contains the Week 1 folder and its README.
+## Week 2 projects
 
-### 📁 Week 2
-[Open Week 2](./WEEK%202/README.md)
+- [W2-PM1 — Footprinting & Reconnaissance](./WEEK%202/01-FOOTPRINTING-RECONNAISSANCE/README.md): I recorded reconnaissance activities using multiple Kali Linux tools.
+- [W2-PM5 — Network Scanning with Zenmap](./WEEK%202/02-NETWORK-SCANNING-ZENMAP/README.md): I documented host discovery, IP and MAC address observations, and network topology mapping.
+- [W2-PM-FINAL — Penetration Testing Report](./WEEK%202/03-PENTESTING-REPORT/README.md): I brought the Week 2 practical modules together in a consolidated report.
 
-Week 2 contains the following projects:
+## Week 3 projects
 
-- [**01 — Footprinting & Reconnaissance**](./WEEK%202/01-FOOTPRINTING-RECONNAISSANCE/README.md)  
-  Reconnaissance using multiple Kali Linux tools.
+- [W3-PM1 — Password Cracking with John the Ripper](./WEEK%203/PASSWORD-CRACKING-JTR/README.md)
+- [W3-PM2 — Password Cracking with NetworkWalks Tools](./WEEK%203/W3-PM2-PASSWORD-CRACKING-NETWORKWALKS-TOOLS/README.md)
 
-- [**02 — Network Scanning with Zenmap**](./WEEK%202/02-NETWORK-SCANNING-ZENMAP/README.md)  
-  Network discovery, host identification, MAC addresses, topology mapping, and related lab work.
+## How I document my work
 
-- [**03 — Penetration Testing Report**](./WEEK%202/03-PENTESTING-REPORT/README.md)  
-  Consolidated Week 2 report covering footprinting, reconnaissance, and network scanning.
+I aim to keep each substantial write-up clear and reviewable by recording the objective, authorised scope, lab environment, methodology, commands, results, evidence, and lessons learned. I include screenshots and supporting files where they are available and permitted.
 
-### 📁 Week 3
-[Open Week 3](./WEEK%203/README.md)
+## Responsible use
 
-Week 3 currently contains:
-
-- [**W3-PM1 — Password Cracking with JTR**](./WEEK%203/PASSWORD-CRACKING-JTR/README.md)
-- [**W3-PM2 — Password Cracking with NetworkWalks Tools**](./WEEK%203/W3-PM2-PASSWORD-CRACKING-NETWORKWALKS-TOOLS/README.md)
-
-### 📁 Week 4
-[Open Week 4](./WEEK%204/README.md)
-
-Week 4 currently contains the Week 4 folder and its README.
-
-## 🔐 Ethical Use
-
-All security testing documented in this repository is performed for educational and authorised purposes only. Testing should only be conducted against systems, files, applications, or networks where permission has been provided.
+I carried out the training activities in the authorised internship or lab context described in the individual write-ups. I only perform security testing against systems, files, applications, or networks that I own or have explicit permission to assess.
