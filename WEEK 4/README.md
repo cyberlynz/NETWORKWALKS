@@ -1,240 +1,153 @@
 <div align="center">
 
-# 🏥 Penetration Testing Project — Mediroza General Hospital
+# 🏥 Mediroza General Hospital — Penetration Testing Assessment
 
-**NetworkWalks Cybersecurity & Ethical Hacking — Batch B083**  
-**Week 04 | Project Module (W4-PM)**
+**NetworkWalks Cybersecurity & Ethical Hacking · Batch B083 · Week 04**
 
 ![Cybersecurity](https://img.shields.io/badge/Cybersecurity-Penetration%20Testing-blue)
-![Black-box](https://img.shields.io/badge/Type-Black--box%20Pentest-557C94)
-![NetworkWalks](https://img.shields.io/badge/NetworkWalks-B083-green)
+![Assessment](https://img.shields.io/badge/Assessment-Black--Box-557C94)
+![Training](https://img.shields.io/badge/Data-Fictional%20Training%20Scenario-238F89)
 
 </div>
 
+> **Training-data notice:** Mediroza General Hospital, the domain and IP address, patient records, employee details, salaries, shareholder information, and credentials described in this write-up are fictional training data supplied for this exercise. They do not represent real people, records, or an actual healthcare organisation.
+
 ---
 
-## 📌 Project Overview
+## 1. Project overview
 
-For Week 04, I conducted a **full black-box penetration test** against the web infrastructure of **Mediroza General Hospital**.
+For my Week 04 NetworkWalks project, I completed a black-box penetration-testing exercise against the fictional Mediroza General Hospital web environment. I worked through four milestones: initial access testing, password recovery on protected PDF files, investigation of an exposed database backup, and preparation of a final penetration-testing report.
 
-The assessment focused on identifying weaknesses that could allow unauthorized access to restricted areas, exposure of confidential patient information, recovery of protected files, and access to sensitive hospital data.
+My objective was to identify weaknesses in the training application, demonstrate their potential impact using the supplied lab data, and document practical remediation measures.
 
-| | |
+| Assessment detail | Value |
 |---|---|
-| Client | Mediroza General Hospital |
-| Target | https://medirozahospital.com/ |
-| Target IP | 199.188.201.16 |
-| Assessment Type | Full black-box penetration test |
+| Training target | `https://medirozahospital.com/` |
+| Target IP recorded in the lab | `199.188.201.16` |
+| Assessment type | Black-box penetration test |
 | Duration | 5 days |
-| Batch | B083-NetworkWalks |
-| Date | 30 September 2026 |
-| Authorization | Written permission granted |
-| Scope | Target domain only |
+| Programme | NetworkWalks Cybersecurity & Ethical Hacking |
+| Batch | B083 |
+| Project | W4-PM |
+| Date recorded in the exercise | 30 September 2026 |
+| Author | Collins Okike |
+| Data classification | Fictional training data |
 
-### Rules of Engagement
+### Rules of engagement
 
-Testing was limited to the authorized target domain.
+I kept the exercise within the supplied training scope. The project brief excluded social engineering, denial-of-service testing, and testing outside the target scope.
 
-- No social engineering.
-- No denial-of-service testing.
-- No testing outside the agreed scope.
+## 2. Assessment objectives
 
----
+I worked through four milestones:
 
-## 🎯 Objectives
-
-The project was divided into four milestones:
-
-- **M1 — Initial Access:** Attack the website and retrieve 3 confidential patient PDF lab reports.
-- **M2 — Data Extraction:** Crack the encryption on all 3 retrieved files.
-- **M3 — Attack (cracking):** Find staff salaries and shareholder details.
-- **M4 — Pentest Report:** Write a professional penetration-testing report for the client.
+1. **M1 — Initial access:** Investigate the web application and access the three sample patient-report PDFs in the lab.
+2. **M2 — Password recovery:** Extract hashes from the protected PDFs and attempt password recovery.
+3. **M3 — Data exposure:** Investigate the exposed database backup and identify the sample employee salary and shareholder records requested by the exercise.
+4. **M4 — Reporting:** Document the process, evidence, security impact, and remediation recommendations.
 
 ---
 
-# 🔎 M1 — Initial Access
+## 3. M1 — Initial access and application testing
 
-## What I needed to do
+### 3.1 Reconnaissance
 
-Attack the website and retrieve the **3 confidential patient PDF lab reports**.
+I began with Nikto reconnaissance against the training target. The scan identified the following environment details:
 
-## Hints
+- **Web server:** LiteSpeed
+- **Port observed:** 443
+- **Directories of interest:** `/staff/`, `/patient/`, and `/old/`
+- **Additional observation:** These paths were also referenced in the site's `robots.txt`.
 
-The project brief directed me to:
-
-- Conduct reconnaissance on the target.
-- Identify exposed entry points.
-- Analyse the behaviour of authentication mechanisms.
-- Look for weaknesses in how the application handles user input.
-- Gain unauthorized access to a restricted area.
-
-## Reconnaissance
-
-I started with **Nikto v2.6.1** against:
-
-**https://medirozahospital.com/**
-
-The scan identified:
-
-- **Target IP:** 199.188.201.16
-- **Port:** 443
-- **Web Server:** LiteSpeed
-
-Nikto also identified directory indexing on:
-
-- **/staff/**
-- **/patient/**
-- **/old/**
-
-These paths were also shown in **robots.txt**.
-
-### Evidence
+I treated the discovered paths as leads for further manual review rather than proof of a vulnerability on their own.
 
 ![Nikto reconnaissance and directory enumeration](./01-nikto-reconnaissance.png)
 
----
+### 3.2 Staff login testing
 
-## Staff Login and Authentication Testing
+I reviewed the staff login page and tested the authentication form using the input-testing approach covered in the exercise. The application returned an “Invalid username or password” response to my attempts.
 
-I investigated the Staff Login at:
-
-**https://medirozahospital.com/staff/login.php**
-
-The page required:
-
-- Staff ID
-- Password
-
-I made multiple authentication attempts and tested the **Staff ID** field for SQL injection. The attempts returned:
-
-**“Invalid username or password.”**
-
-The SQL injection testing did not produce a successful authentication bypass or any useful result.
-
-### Evidence
+My tests against the staff login did not produce a successful authentication bypass.
 
 ![Staff login, authentication and SQL injection testing](./02-staff-login-authentication-sqli-testing.png)
 
----
+### 3.3 Patient portal testing
 
-## Patient Portal Testing
+I then assessed the patient login form. During the exercise, I identified an input-handling weakness that allowed me to reach the patient portal without valid patient credentials.
 
-I then tested the Patient Portal identified during reconnaissance:
+The portal exposed a page listing three password-protected sample laboratory reports. This demonstrated that the application did not adequately protect access to the patient-report area.
 
-**https://medirozahospital.com/patient/login.php**
+![Patient portal testing and access](./03-patient-portal-sqli-access.png)
 
-I applied the same input-testing approach used on the staff login. This time, I was able to gain access to:
+### 3.4 Sample reports identified
 
-**https://medirozahospital.com/patient/portal.php**
+The portal listed three fictional reports:
 
-The portal contained three password-protected/encrypted patient laboratory reports.
+| Sample report | Lab reference | Date | File protection |
+|---|---|---|---|
+| Pathology Report — S. Dlamini | LR-2024-1187 | 4 November 2024 | Password-protected PDF |
+| Pathology Report — P. Reddy | LR-2024-1192 | 5 November 2024 | Password-protected PDF |
+| Pathology Report — E. Thompson | LR-2024-1205 | 6 November 2024 | Password-protected PDF |
 
-### Evidence
-
-![Patient Portal SQL injection test and successful access](./03-patient-portal-sqli-access.png)
-
----
-
-## Retrieved Patient Reports
-
-After gaining access to the patient portal, I reached the **My lab reports** page.
-
-The portal displayed:
-
-1. **Pathology Report — S. Dlamini**  
-   Lab Ref: **LR-2024-1187** | **2024-11-04** | PDF (encrypted)
-
-2. **Pathology Report — P. Reddy**  
-   Lab Ref: **LR-2024-1192** | **2024-11-05** | PDF (encrypted)
-
-3. **Pathology Report — E. Thompson**  
-   Lab Ref: **LR-2024-1205** | **2024-11-06** | PDF (encrypted)
-
-Each report had a **Download** option.
+I used these files for the password-recovery milestone. All names and report references above are fictional exercise data.
 
 ---
 
-# 🔐 M2 — Data Extraction
+## 4. M2 — PDF hash extraction and password recovery
 
-## What I needed to do
+### 4.1 Hash extraction
 
-Crack the encryption on all 3 retrieved files.
+After retrieving the three sample PDFs through the training portal, I first attempted password recovery with John the Ripper. That attempt did not recover the passwords.
 
-## Password Recovery Approach
+I then used the NetworkWalks Hash Calculator to process the sample PDF files and generate hashes in a format suitable for password-cracking tools.
 
-After downloading the three encrypted patient reports, I first attempted password recovery with **John the Ripper**, but it did not produce a result.
+Files processed:
 
-I then used the **NetworkWalks Hash Calculator** to extract crackable hashes from the three encrypted PDFs.
+- `patient_report_1.pdf`
+- `patient_report_2.pdf`
+- `patient_report_3.pdf`
 
-### Patient PDF Hash Extraction
+![PDF hash extraction evidence](./04-patient-pdf-hash-extraction.png)
 
-I processed:
+### 4.2 Password-cracking exercise
 
-- **patient_report_1.pdf**
-- **patient_report_2.pdf**
-- **patient_report_3.pdf**
+I submitted the extracted hashes to the NetworkWalks Password Cracker and tested them against multiple wordlists.
 
-The Hash Calculator generated crackable hashes in **pdf2john / hashcat-compatible format**.
+The exercise recovered passwords for all three sample files. I was then able to open the protected PDFs and confirm the result.
 
-### Evidence
+For portfolio purposes, I have not reproduced the recovered password strings here. The important result is that weak PDF passwords allowed the sample documents to be recovered through offline password testing.
 
-![Patient PDF hash extraction](./04-patient-pdf-hash-extraction.png)
+![PDF password-cracking evidence](./05-patient-pdf-password-cracking.png)
 
-### Password Cracking
+### 4.3 What this demonstrated
 
-After extracting the hashes, I used the **NetworkWalks Password Cracker** to recover the PDF passwords.
-
-I tested the hashes against **multiple wordlists**.
-
-The passwords recovered were:
-
-| Patient PDF | Recovered Password |
-|---|---|
-| patient_report_1.pdf | 123456 |
-| patient_report_2.pdf | password |
-| patient_report_3.pdf | !@#$%^& |
-
-### Evidence
-
-![Patient PDF password cracking](./05-patient-pdf-password-cracking.png)
-
-### Result
-
-The passwords for all three encrypted patient PDFs were recovered, allowing the protected files to be opened.
+This stage showed me that password-protecting a document does not automatically make it secure. Weak passwords can be vulnerable to offline guessing, particularly when an attacker can obtain a copy of the protected file and test guesses without interacting with the original application.
 
 ---
 
-# 🕵️ M3 — Critical Data Exposure
+## 5. M3 — Exposed database backup
 
-## What I needed to do
+### 5.1 Revisiting reconnaissance findings
 
-Find the **critical data exposure on the client server** and obtain the staff salary and shareholder information required for the assessment.
+I reviewed the directories I had identified during reconnaissance and returned to the `/old/` directory. In the training environment, I found a database backup file named:
 
-## Going Back Over What I Found Earlier
+`mediroza_db_backup_2019.sql`
 
-After reviewing the directories identified during reconnaissance, I went back to the **/old/** directory.
+The backup was accessible through the web directory without an appropriate access restriction.
 
-The directory contained an exposed database backup:
+![Exposed database backup evidence](./06-exposed-database-backup.png)
 
-**mediroza_db_backup_2019.sql**
+### 5.2 Data identified
 
-### Evidence
+I examined the fictional database backup and located the sample employee salary and shareholder information required by the exercise.
 
-![Exposed database backup](./06-exposed-database-backup.png)
+The records below are included to demonstrate the type of information exposed by an accessible database backup. **Every name, role, salary, shareholding, and organisation in these tables is fictional training data.**
 
-## What It Turned Out To Be
+#### Sample monthly employee salary records
 
-The database backup was directly accessible through the web directory.
+All salary values are in South African Rand (ZAR).
 
-I extracted the information required for the M3 assessment, including employee salary information and shareholder details.
-
-## What I Found
-
-### Monthly Salary Information
-
-The exposed database contained monthly salary information for hospital employees. Salaries are shown in **South African Rand (ZAR)**.
-
-| ID | Full Name | Job Title | Department | Salary (ZAR) |
+| ID | Fictional name | Job title | Department | Monthly salary |
 |---:|---|---|---|---:|
 | 1 | Dr. Rajesh Naidoo | Chief Pathologist | Diagnostics Lab | R 138,000 |
 | 2 | Sarah Botha | Chief Financial Officer | Finance | R 152,000 |
@@ -267,11 +180,9 @@ The exposed database contained monthly salary information for hospital employees
 | 29 | Peter van Wyk | Procurement Officer | Supply Chain | R 38,000 |
 | 30 | Andile Mbeki | Ward Clerk | Administration | R 21,000 |
 
-### Shareholder Information
+#### Sample shareholder records
 
-The exposed database also contained the shareholder information required by the assessment.
-
-| ID | Shareholder Name | Share % | Shares Held | Share Class |
+| ID | Fictional shareholder | Shareholding | Shares held | Share class |
 |---:|---|---:|---:|---|
 | 1 | Dr. Rajesh Naidoo | 18.0% | 180,000 | Ordinary |
 | 2 | Cedar Health Holdings (Pty) Ltd | 15.0% | 150,000 | Ordinary |
@@ -284,33 +195,70 @@ The exposed database also contained the shareholder information required by the 
 | 9 | Michael Roberts | 6.0% | 60,000 | Ordinary |
 | 10 | Dr. Vikram Chetty | 4.0% | 40,000 | Preferential |
 
+### 5.3 Security impact
+
+The exposed backup demonstrated how a single incorrectly accessible file can disclose information beyond the intended public content of a website. In a real environment, a database backup could expose personal information, internal business records, salary details, and ownership information.
+
+I considered the following risks relevant to this finding:
+
+- Unauthorised access to internal database records.
+- Exposure of personal or confidential information.
+- Disclosure of employee compensation and organisational ownership details.
+- Increased risk of targeted social engineering or fraud.
+- Loss of confidentiality and trust.
+
 ---
 
-# 📝 M4 — Pentest Report
+## 6. M4 — Final penetration-testing report
 
-The final penetration-testing report for the Mediroza General Hospital assessment is provided below.
+I consolidated the assessment findings, evidence, impact, and remediation recommendations in my final report.
 
-**[📄 View Final Penetration Testing Report — Mediroza_Pentest_Report.pdf](./Mediroza_Pentest_Report.pdf)**
-
-## 🔒 Security & Ethical Use
-
-This project was carried out in a controlled, authorized training environment. The techniques documented here are for authorized security testing only and should not be applied to any system without explicit written permission from the owner.
+**[📄 View my final Mediroza penetration-testing report](./Mediroza_Pentest_Report.pdf)**
 
 ---
 
-## 📋 Project Information
+## 7. Key findings and remediation
 
-| | |
+| Finding | Security impact | Recommended remediation |
+|---|---|---|
+| Weakness in patient portal access control | Unauthorised access to sample patient reports | Enforce server-side authentication and authorisation checks on every protected page and file request. |
+| Weak input handling in the patient login | Authentication bypass in the training application | Use parameterised queries, validate input server-side, and apply secure error handling. |
+| Weak PDF passwords | Offline password guessing could expose protected documents | Use strong unique passwords where PDF encryption is required, and protect the files with appropriate access controls. |
+| Exposed database backup in a web-accessible directory | Unauthorised retrieval of internal records | Remove backups from the web root, restrict access, and prevent directory listing. |
+| Sensitive information stored in an exposed backup | Disclosure of employee and shareholder information | Apply least-privilege access, encrypt backups, and establish secure retention and deletion procedures. |
+
+## 8. What I learned
+
+Through this assessment, I improved my understanding of how to approach a black-box web application assessment from reconnaissance through to reporting.
+
+The main lessons I took from the exercise were:
+
+- I learned to treat reconnaissance findings as leads that require validation.
+- I practised testing authentication and input-handling behaviour in a controlled environment.
+- I learned how weak document passwords can be tested offline when a protected file is exposed.
+- I saw how an overlooked backup directory can expose much more information than the public website is intended to reveal.
+- I learned to connect technical weaknesses to their wider confidentiality and business impact.
+- I improved my ability to organise evidence and present findings with practical remediation advice.
+
+## 9. Scope and responsible use
+
+I completed this work as a fictional, authorised training exercise. The organisation, domain, IP address, records, names, salaries, shareholder information, and credentials are fictional and are included only to document the exercise.
+
+The techniques described here must only be used in intentionally vulnerable training environments or against systems for which explicit permission has been granted.
+
+---
+
+## Project information
+
+| Item | Details |
 |---|---|
-| Program | NetworkWalks Cybersecurity & Ethical Hacking |
+| Programme | NetworkWalks Cybersecurity & Ethical Hacking |
 | Batch | B083 |
 | Week | 04 |
 | Project | W4-PM |
-| Project Title | Penetration Testing Project — Mediroza General Hospital |
-| Target | medirozahospital.com |
-| Pentester | Collins Okike |
-| Date | 30 September 2026 |
+| Project title | Mediroza General Hospital — Penetration Testing Assessment |
+| Author | Collins Okike |
+| Exercise date | 30 September 2026 |
+| Data | Fictional training scenario |
 
----
-
-[← Back to NETWORKWALKS](../README.md)
+[← Back to my NetworkWalks portfolio](../README.md)
